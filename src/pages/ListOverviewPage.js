@@ -7,7 +7,7 @@ import ConfirmDialog from "../components/ConfirmDialog";
 
 const ListOverviewPage = () => {
   const { user } = useUser();
-  const { lists, removeList, updateList } = useShoppingLists();
+  const { lists, removeList, updateList, loading, error } = useShoppingLists();
   const [showArchived, setShowArchived] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
   const [listToDelete, setListToDelete] = useState(null);
@@ -24,6 +24,15 @@ const ListOverviewPage = () => {
     <div className="page-container">
       <h2>Your Shopping Lists</h2>
 
+      {loading && <p>Loading shopping lists...</p>}
+
+{error && (
+  <p style={{ color: "red", fontWeight: "bold" }}>
+    {error}
+  </p>
+)}
+
+
       <label>
         <input
           type="checkbox"
@@ -37,7 +46,7 @@ const ListOverviewPage = () => {
       <button onClick={() => setShowAddModal(true)}>+ Create New List</button>
 
       <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", marginTop: "1rem" }}>
-        {filteredLists.map((list) => (
+        {!loading && !error && filteredLists.map((list) => (
           <div
             key={list.id}
             style={{
